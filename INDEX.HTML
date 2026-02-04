@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Persistence Pays</title>
+
+<style>
+body {
+margin: 0;
+padding: 0;
+background: linear-gradient(135deg, #1e3c72, #2a5298);
+color: white;
+font-family: Arial, sans-serif;
+display: flex;
+justify-content: center;
+align-items: center;
+height: 100vh;
+text-align: center;
+overflow: hidden;
+}
+
+#container {
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 40px;
+}
+
+h1 {
+font-size: 1.8em;
+padding: 0 20px;
+}
+
+.buttons {
+display: flex;
+gap: 40px;
+}
+
+button {
+padding: 15px 40px;
+font-size: 1.2em;
+border: none;
+border-radius: 12px;
+cursor: pointer;
+font-weight: bold;
+transition: transform 0.2s ease;
+}
+
+#yesBtn {
+background: #00c853;
+color: white;
+}
+
+#noBtn {
+background: #d50000;
+color: white;
+}
+
+#result {
+display: none;
+font-size: 1.6em;
+margin-top: 20px;
+padding: 0 20px;
+}
+</style>
+</head>
+<body>
+
+<div id="container">
+<h1>Swabra unataka kuenda home na mimi? 😌</h1>
+<div class="buttons" id="buttonContainer">
+<button id="yesBtn">Yes</button>
+<button id="noBtn">No</button>
+</div>
+<div id="result"></div>
+</div>
+
+<script>
+const buttonContainer = document.getElementById("buttonContainer");
+const yesBtn = document.getElementById("yesBtn");
+const noBtn = document.getElementById("noBtn");
+const result = document.getElementById("result");
+
+// Switch button positions every 2 seconds
+setInterval(() => {
+const first = buttonContainer.children[0];
+const second = buttonContainer.children[1];
+buttonContainer.insertBefore(second, first);
+}, 2000);
+
+yesBtn.addEventListener("click", () => {
+document.querySelector(".buttons").style.display = "none";
+result.style.display = "block";
+result.innerHTML = "✨ Persistence wins. See you outside. ✨";
+
+for (let i = 0; i < 70; i++) {
+const confetti = document.createElement("div");
+confetti.style.position = "absolute";
+confetti.style.width = "8px";
+confetti.style.height = "8px";
+confetti.style.backgroundColor = `hsl(${Math.random()*360},70%,60%)`;
+confetti.style.left = Math.random() * window.innerWidth + "px";
+confetti.style.top = "-10px";
+document.body.appendChild(confetti);
+
+const fall = setInterval(() => {
+let top = parseFloat(confetti.style.top);
+if (top < window.innerHeight) {
+confetti.style.top = top + 5 + "px";
+} else {
+confetti.remove();
+clearInterval(fall);
+}
+}, 20);
+}
+});
+
+noBtn.addEventListener("click", () => {
+document.querySelector(".buttons").style.display = "none";
+result.style.display = "block";
+result.innerHTML = "Hmm… hiyo ni final answer kweli? 👀";
+});
+</script>
+
+</body>
+</html>
